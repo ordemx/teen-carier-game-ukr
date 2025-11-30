@@ -8,6 +8,7 @@ const btnStart = document.getElementById("btn-start");
 const btnBack = document.getElementById("btn-back");
 const btnNext = document.getElementById("btn-next");
 const btnRestart = document.getElementById("btn-restart");
+const btnShare = document.getElementById("btn-share");
 
 const questionTitle = document.getElementById("question-title");
 const questionText = document.getElementById("question-text");
@@ -23,6 +24,7 @@ const resultActions = document.getElementById("result-actions");
 
 let currentIndex = 0;
 let selectedOptions = new Array(QUESTIONS.length).fill(null);
+let lastScores = null;
 
 function showScreen(target) {
   [screenStart, screenQuestion, screenResult].forEach((s) =>
@@ -224,12 +226,40 @@ function buildActionList(scores) {
 
 function showResult() {
   const scores = calculateScores();
+  lastScores = scores;
   resultSummary.textContent = "";
   resultSummary.innerHTML = buildResultText(scores);
   buildDomains(scores);
   buildEducationAdvice(scores);
   buildActionList(scores);
   showScreen(screenResult);
+}
+
+function buildShareText(scores) {
+  const entries = Object.entries(scores)
+    .filter(([, v]) => v > 0)
+    .sort((a, b) => b[1] - a[1]);
+
+  const lines = [];
+  lines.push("Мій профіль у грі «Шлях Профі»:");
+
+  if (entries.length === 0) {
+    lines.push("Поки що виражених нахилів не виявлено — можна пройти гру ще раз.");
+  } else {
+    lines.push(
+      "Найбільш виражені напрями (чим більше балів, тим сильніше проявляється напрям):",
+    );
+    entries.forEach(([key, value]) => {
+      lines.push(`- ${PROFILE_LABELS[key]} — ${value} балів`);
+    });
+  }
+
+  lines.push(
+    "",
+    "Це не тест «на все життя», а підказка для розмови про мої інтереси й подальше навчання.",
+  );
+
+  return lines.join("\n");
 }
 
 btnStart.addEventListener("click", () => {
@@ -261,6 +291,42 @@ btnRestart.addEventListener("click", () => {
   currentIndex = 0;
   selectedOptions = new Array(QUESTIONS.length).fill(null);
   showScreen(screenStart);
+});
+
+btnShare.addEventListener("click", async () => {
+  const scores = lastScores || calculateScores();
+  const text = buildShareText(scores);
+
+  // iOS / мобільні браузери
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Мій профіль з гри «Шлях Профі»",
+        text,
+      });
+      return;
+    } catch (e) {
+      // Якщо користувач скасував — просто нічого не робимо.
+    }
+  }
+
+  // Фолбек: копіювання в буфер обміну
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert(
+        "Результат скопійовано. Встав його в Telegram, нотатки або куди зручно.",
+      );
+      return;
+    } catch (e) {
+      // продовжимо до останнього фолбеку
+    }
+  }
+
+  // Останній фолбек: показати текст, щоб можна було виділити й скопіювати вручну
+  alert(
+    "Нижче текст результату. Виділи та скопіюй його вручну:\n\n" + text,
+  );
 });
 
 
