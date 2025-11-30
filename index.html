@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Гра-профорієнтація 13+</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Шлях Профі</h1>
+        <p class="subtitle">
+          Коротка гра, яка допоможе краще зрозуміти твої сильні сторони та
+          можливі напрями навчання.
+        </p>
+      </header>
+
+      <main id="screen-start" class="screen screen--active">
+        <section class="card">
+          <h2>Як це працює?</h2>
+          <ul class="info-list">
+            <li>Відповідай чесно — тут немає "правильних" або "неправильних" варіантів.</li>
+            <li>Обирай те, що <strong>найбільш схоже на тебе</strong> у звичайному житті.</li>
+            <li>Наприкінці ти отримаєш <strong>профіль твоїх нахилів</strong> і ідеї щодо подальшого навчання.</li>
+          </ul>
+          <button id="btn-start" class="btn btn-primary">Почати гру</button>
+        </section>
+      </main>
+
+      <main id="screen-question" class="screen">
+        <section class="card">
+          <div class="top-bar">
+            <div class="progress">
+              <div id="progress-bar" class="progress__bar"></div>
+            </div>
+            <span id="progress-label" class="progress-label"></span>
+          </div>
+
+          <h2 id="question-title"></h2>
+          <p id="question-text" class="question-text"></p>
+
+          <div id="answers" class="answers"></div>
+
+          <div class="nav-row">
+            <button id="btn-back" class="btn btn-secondary" type="button">
+              Назад
+            </button>
+            <button id="btn-next" class="btn btn-primary" type="button" disabled>
+              Далі
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <main id="screen-result" class="screen">
+        <section class="card">
+          <h2>Твій профіль</h2>
+          <p class="small-muted">
+            Це не тест "на все життя", а <strong>корисна підказка</strong>, яку можна обговорити з батьками, вчителями або карʼєрним консультантом.
+          </p>
+
+          <div id="result-summary" class="result-summary"></div>
+
+          <section class="result-section">
+            <h3>Можливі напрями</h3>
+            <div id="result-domains" class="pill-list"></div>
+          </section>
+
+          <section class="result-section">
+            <h3>Формат подальшого навчання</h3>
+            <div id="result-education" class="edu-block"></div>
+          </section>
+
+          <section class="result-section">
+            <h3>Що можна зробити вже зараз</h3>
+            <ul id="result-actions" class="info-list"></ul>
+          </section>
+
+          <div class="nav-row nav-row--center">
+            <button id="btn-restart" class="btn btn-secondary">
+              Пройти ще раз
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Зроблено для розмови про майбутнє, а не для оцінок 🙂</span>
+      </footer>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
